@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* -----------------------------------------------------------------------
+   Design tokens. A fact-checker's desk: cool blue-grey paper, slate ink,
+   and one tool: the highlighter, coloured by verdict.
+   ----------------------------------------------------------------------- */
+:root {
+  --paper: #e9edf2;
+  --surface: #ffffff;
+  --surface-2: #f4f6f9;
+  --ink: #1b2433;
+  --ink-2: #4a5568;
+  --ink-3: #7a8699;
+  --line: #d3dae3;
+  --signal: #2f5bea;
+  --signal-ink: #ffffff;
+  --verified: #17845a;
+  --verified-mark: #c9f0dc;
+  --unverified: #a96a12;
+  --unverified-mark: #ffe9a8;
+  --contradicted: #c2343a;
+  --contradicted-mark: #ffd2d0;
+  --highlight: #ffd95a;
+}
+
+.dark {
+  color-scheme: dark;
+  --paper: #131a25;
+  --surface: #1a2331;
+  --surface-2: #212c3d;
+  --ink: #e4e9f0;
+  --ink-2: #aab4c3;
+  --ink-3: #7c889a;
+  --line: #2e3a4d;
+  --signal: #6f8fff;
+  --signal-ink: #0d1422;
+  --verified: #4cc790;
+  --verified-mark: #1d4a38;
+  --unverified: #e3ad4f;
+  --unverified-mark: #4d3d18;
+  --contradicted: #ff7a75;
+  --contradicted-mark: #552426;
+  --highlight: #f0c93f;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-signal: var(--signal);
+  --color-signal-ink: var(--signal-ink);
+  --color-verified: var(--verified);
+  --color-verified-mark: var(--verified-mark);
+  --color-unverified: var(--unverified);
+  --color-unverified-mark: var(--unverified-mark);
+  --color-contradicted: var(--contradicted);
+  --color-contradicted-mark: var(--contradicted-mark);
+  --color-highlight: var(--highlight);
+
+  --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
+
+  /* Type scale: 1.25 ratio from a 16px base */
+  --text-xs: 0.8rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.563rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-4xl: 3.052rem;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+::selection {
+  background: var(--highlight);
+  color: #1b2433;
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* The highlighter mark: a slightly skewed band behind the text, like ink. */
+.mark {
+  background-image: linear-gradient(
+    100deg,
+    transparent 0.2em,
+    var(--mark-color, var(--highlight)) 0.35em,
+    var(--mark-color, var(--highlight)) calc(100% - 0.35em),
+    transparent calc(100% - 0.2em)
+  );
+  background-size: 100% 0.62em;
+  background-position: 0 88%;
+  background-repeat: no-repeat;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0 0.12em;
+}
+
+/* Reading text (reports and drafts) */
+.prose-read {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  max-width: 68ch;
+}
+
+/* Live pipeline: a signal pulse travels along the active connector. */
+@keyframes travel {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(400%); }
+}
+.signal-travel {
+  animation: travel 1.6s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+@keyframes breathe {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--signal) 45%, transparent); }
+  50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--signal) 0%, transparent); }
+}
+.node-active {
+  animation: breathe 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-travel, .node-active { animation: none; }
+  * { scroll-behavior: auto !important; transition: none !important; }
+}

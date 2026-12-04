@@ -1,0 +1,35 @@
+[project]
+name = "ai-pulse"
+version = "1.0.0"
+description = "Multi-agent AI news research, fact-checking and social posting with LangGraph"
+requires-python = ">=3.12"
+dependencies = [
+    "langgraph>=1.0",
+    "langgraph-checkpoint-sqlite>=2.0",
+    "langchain>=1.0",
+    "langchain-groq>=1.0",
+    "langchain-anthropic>=1.0",
+    "langchain-tavily>=0.2",
+    "langsmith>=0.4",
+    "trafilatura>=2.0",
+    "python-dotenv>=1.0",
+    "pydantic>=2.8",
+    "httpx>=0.27",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "langchain-google-genai>=4.5.4",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ai_pulse"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore:SOCKS support"]
